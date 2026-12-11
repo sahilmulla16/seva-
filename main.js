@@ -194,6 +194,25 @@
         }
       });
     });
+
+    /* Auto-expand each panel smoothly on mobile as the user scrolls */
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      var expScrollObserver = new IntersectionObserver(
+        function (entries) {
+          if (window.innerWidth >= 900) return;
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var idx = panels.indexOf(entry.target);
+              if (idx !== -1) activatePanel(idx);
+            }
+          });
+        },
+        { rootMargin: "-30% 0px -30% 0px", threshold: 0.05 }
+      );
+      panels.forEach(function (panel) {
+        expScrollObserver.observe(panel);
+      });
+    }
   }
 
   /* ---------- 1-Week Live Countdown Banner ---------- */
@@ -280,37 +299,53 @@
   /* ---------- Awards Prize Highlight Count-Up Animation ---------- */
   var prizeWrap = document.querySelector("[data-prize-counters]");
   if (prizeWrap && !reduceMotion && "IntersectionObserver" in window) {
-    var prizePlayed = false;
+    var prizeRaf = null;
+    var prizeNumWrap = prizeWrap.querySelector(".awards-figure-num");
+
+    function runPrizeCount() {
+      if (prizeRaf) cancelAnimationFrame(prizeRaf);
+      var targets = prizeWrap.querySelectorAll("[data-count-to]");
+      targets.forEach(function (el) {
+        var end = parseFloat(el.getAttribute("data-count-to")) || 0;
+        var decimals = parseInt(el.getAttribute("data-decimals"), 10) || 0;
+        var duration = 1350;
+        var startTime = performance.now();
+        el.textContent = (0).toFixed(decimals);
+        if (prizeNumWrap) prizeNumWrap.classList.add("is-counting");
+
+        function step(now) {
+          var t = Math.min(1, (now - startTime) / duration);
+          var eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          el.textContent = (end * eased).toFixed(decimals);
+          if (t < 1) {
+            prizeRaf = requestAnimationFrame(step);
+          } else {
+            el.textContent = end.toFixed(decimals);
+            if (prizeNumWrap) prizeNumWrap.classList.remove("is-counting");
+            prizeRaf = null;
+          }
+        }
+        prizeRaf = requestAnimationFrame(step);
+      });
+    }
+
+    var wasInView = false;
     var prizeObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting && !prizePlayed) {
-            prizePlayed = true;
-            var targets = prizeWrap.querySelectorAll("[data-count-to]");
-            targets.forEach(function (el) {
-              var end = parseFloat(el.getAttribute("data-count-to")) || 0;
-              var decimals = parseInt(el.getAttribute("data-decimals"), 10) || 0;
-              var duration = 1100;
-              var startTime = performance.now();
-
-              function step(now) {
-                var t = Math.min(1, (now - startTime) / duration);
-                var eased = 1 - Math.pow(1 - t, 3);
-                var val = end * eased;
-                el.textContent = val.toFixed(decimals);
-                if (t < 1) {
-                  requestAnimationFrame(step);
-                } else {
-                  el.textContent = end.toFixed(decimals);
-                }
-              }
-              requestAnimationFrame(step);
-            });
-            prizeObserver.disconnect();
+          if (entry.isIntersecting && !wasInView) {
+            wasInView = true;
+            if (document.getElementById("preloader") && !window.__preloaderDone) {
+              document.addEventListener("preloader:done", runPrizeCount, { once: true });
+            } else {
+              runPrizeCount();
+            }
+          } else if (!entry.isIntersecting) {
+            wasInView = false;
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.12 }
     );
     prizeObserver.observe(prizeWrap);
   }
