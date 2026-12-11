@@ -380,4 +380,77 @@
       }
     });
   }
+
+  /* ---------- English <-> Marathi Language Toggle (Google Translate) ---------- */
+  var langBtn = document.getElementById("lang-btn");
+  if (langBtn) {
+    var LANG_KEY = "sfic_lang";
+    var curLang = "en";
+    try {
+      curLang = localStorage.getItem(LANG_KEY) || "en";
+    } catch (_) {}
+
+    function setLangLabel(lang) {
+      langBtn.textContent = lang === "mr" ? "English" : "मराठी";
+      langBtn.setAttribute(
+        "aria-label",
+        lang === "mr" ? "Switch language to English" : "Switch language to Marathi"
+      );
+    }
+
+    setLangLabel(curLang);
+
+    var gtHost = document.createElement("div");
+    gtHost.id = "google_translate_element";
+    gtHost.style.display = "none";
+    document.body.appendChild(gtHost);
+
+    window.googleTranslateElementInit = function () {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement(
+          { pageLanguage: "en", includedLanguages: "en,mr", autoDisplay: false },
+          "google_translate_element"
+        );
+      }
+    };
+
+    var gtScript = document.createElement("script");
+    gtScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    gtScript.async = true;
+    document.head.appendChild(gtScript);
+
+    function applyMarathi() {
+      var tries = 0;
+      var poll = setInterval(function () {
+        var combo = document.querySelector(".goog-te-combo");
+        if (combo) {
+          combo.value = "mr";
+          combo.dispatchEvent(new Event("change"));
+          clearInterval(poll);
+        }
+        if (++tries > 60) clearInterval(poll);
+      }, 100);
+    }
+
+    if (curLang === "mr") {
+      applyMarathi();
+    }
+
+    langBtn.addEventListener("click", function () {
+      curLang = curLang === "en" ? "mr" : "en";
+      try {
+        localStorage.setItem(LANG_KEY, curLang);
+      } catch (_) {}
+      setLangLabel(curLang);
+
+      if (curLang === "mr") {
+        applyMarathi();
+      } else {
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        document.cookie =
+          "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + location.hostname;
+        window.location.reload();
+      }
+    });
+  }
 })();

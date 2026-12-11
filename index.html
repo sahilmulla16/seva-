@@ -52,17 +52,26 @@
           <a href="#committee">Leadership</a>
           <a href="#about">About</a>
           <a href="#awards">Awards</a>
+          <a href="guidelines.html">Guidelines</a>
           <a href="#faq">FAQ</a>
         </nav>
 
         <div class="header-actions">
+          <button
+            class="btn btn-lang"
+            id="lang-btn"
+            type="button"
+            aria-label="Switch language to Marathi"
+          >
+            मराठी
+          </button>
           <a
             class="btn btn-header-pill"
             href="https://www.register.sevainnovationchallenge.in/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>Login / Submit</span>
+            <span>Login</span>
             <span class="btn-pill-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -89,12 +98,15 @@
       <!-- FULL-BLEED MIN-H-SVH HERO -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-bg" aria-hidden="true">
-          <img
-            src="assets/hero-bg-innovation.jpg"
-            alt=""
-            class="hero-bg-img"
-            fetchpriority="high"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/hero-bg-innovation-mobile.jpg" />
+            <img
+              src="assets/hero-bg-innovation.jpg"
+              alt=""
+              class="hero-bg-img"
+              fetchpriority="high"
+            />
+          </picture>
           <div class="hero-bg-scrim"></div>
         </div>
 
@@ -506,8 +518,8 @@
                 <div class="awards-pool-top">
                   <img
                     class="awards-pool-img"
-                    src="assets/fest/awd-money.webp"
-                    alt="INR 5.00 Crore Prize Pool"
+                    src="assets/fest/awd-trophy-real.png"
+                    alt="Seva First Innovation Championship Trophy"
                     loading="lazy"
                   />
                   <div>
@@ -640,6 +652,52 @@
         </div>
       </section>
 
+      <!-- BAND 6.5 (WHITE): ANNOUNCEMENTS & IMPORTANT NOTICES -->
+      <section class="band-white notices-section" id="announcements" aria-labelledby="notices-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="notices-kicker">Important Notices</span>
+            <h2 id="notices-title" class="section-title">Announcements</h2>
+          </div>
+
+          <div class="notices-list">
+            <article class="notice-row">
+              <div class="notice-tag-col">
+                <span class="notice-tag notice-tag-alert">Submission Extension</span>
+              </div>
+              <div class="notice-body">
+                <h3>New Registrations Closed – Submission Extension until 30 November 2026.</h3>
+                <p>
+                  New registrations are now closed. Candidates who have already registered but not yet submitted their application have been given an extension until 30 November 2026 to complete and submit their proposals. Log in with your registered mobile number or email to complete your submission. Need help finishing your application? Use our step-by-step
+                  <a
+                    class="notice-link"
+                    href="https://sevainnovationchallenge.in/helper.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Application Helper (English / मराठी / हिंदी) →
+                  </a>
+                </p>
+              </div>
+            </article>
+
+            <article class="notice-row">
+              <div class="notice-tag-col">
+                <span class="notice-tag">Guidelines</span>
+              </div>
+              <div class="notice-body">
+                <h3>Detailed guidelines, eligibility rules and submission format</h3>
+                <p>
+                  See the full
+                  <a class="notice-link" href="guidelines.html">Guidelines page</a>,
+                  including the downloadable PPT submission template.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- BAND 7 (WHITE): FAQ -->
       <section class="band-white faq-section" id="faq" aria-labelledby="faq-title">
         <div class="wrap faq-wrap">
@@ -710,6 +768,7 @@
         </div>
         <div class="footer-links">
           <h3>Participate</h3>
+          <a href="guidelines.html">Guidelines</a>
           <a
             href="https://www.register.sevainnovationchallenge.in/"
             target="_blank"
