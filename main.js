@@ -208,7 +208,7 @@
                 clearTimeout(expScrollTimer);
                 expScrollTimer = setTimeout(function () {
                   activatePanel(idx);
-                }, 70);
+                }, 140);
               }
             }
           });

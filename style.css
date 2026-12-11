@@ -2579,8 +2579,21 @@ body {
     height: 76px;
     will-change: height;
     transition:
-      height 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.45s ease;
+      height 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.65s ease;
+  }
+
+  .exp-panel-img {
+    transition:
+      transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.75s ease;
+  }
+
+  .exp-panel-content {
+    padding: 20px;
+    transition:
+      opacity 0.65s ease,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .exp-panel.is-active {
