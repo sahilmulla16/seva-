@@ -197,17 +197,23 @@
 
     /* Auto-expand each panel smoothly on mobile as the user scrolls */
     if (!reduceMotion && "IntersectionObserver" in window) {
+      var expScrollTimer = null;
       var expScrollObserver = new IntersectionObserver(
         function (entries) {
           if (window.innerWidth >= 900) return;
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               var idx = panels.indexOf(entry.target);
-              if (idx !== -1) activatePanel(idx);
+              if (idx !== -1) {
+                clearTimeout(expScrollTimer);
+                expScrollTimer = setTimeout(function () {
+                  activatePanel(idx);
+                }, 70);
+              }
             }
           });
         },
-        { rootMargin: "-30% 0px -30% 0px", threshold: 0.05 }
+        { rootMargin: "-28% 0px -28% 0px", threshold: 0.05 }
       );
       panels.forEach(function (panel) {
         expScrollObserver.observe(panel);

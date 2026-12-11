@@ -2570,7 +2570,10 @@ body {
   .exp-panel {
     flex: none;
     height: 76px;
-    transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: height;
+    transition:
+      height 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s ease;
   }
 
   .exp-panel.is-active {
