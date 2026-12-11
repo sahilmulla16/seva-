@@ -5,6 +5,36 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Reload Preloader (logo animation -> signals seva-chat.js) ---------- */
+  var preloader = document.getElementById("preloader");
+  if (preloader) {
+    var finishPreloader = function () {
+      if (window.__preloaderDone) return;
+      window.__preloaderDone = true;
+      preloader.classList.add("is-done");
+      document.dispatchEvent(new CustomEvent("preloader:done"));
+      setTimeout(function () {
+        if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+      }, 650);
+    };
+
+    if (reduceMotion) {
+      finishPreloader();
+    } else {
+      var minDelay = new Promise(function (resolve) {
+        setTimeout(resolve, 1050);
+      });
+      var pageReady =
+        document.readyState === "complete"
+          ? Promise.resolve()
+          : new Promise(function (resolve) {
+              window.addEventListener("load", resolve, { once: true });
+              setTimeout(resolve, 2400);
+            });
+      Promise.all([minDelay, pageReady]).then(finishPreloader);
+    }
+  }
+
   /* ---------- Sticky Header & Scroll Progress ---------- */
   var header = document.getElementById("site-header");
   var progress = document.getElementById("scroll-progress");
@@ -50,7 +80,7 @@
     });
   }
 
-  /* ---------- Hero Banner Carousel ---------- */
+  
   document.querySelectorAll("[data-slider]").forEach(function (slider) {
     var track = slider.querySelector(".hs-track");
     var slides = Array.prototype.slice.call(slider.querySelectorAll(".hs-slide"));
@@ -113,7 +143,7 @@
     }
   });
 
-  /* ---------- Experience the Innovation Fest: 6-Panel Expanding Accordion (animations.mp4) ---------- */
+  /* ---------- Experience the Innovation Fest: 6-Panel Expanding Accordion ---------- */
   var accordion = document.getElementById("exp-accordion");
   if (accordion) {
     var panels = Array.prototype.slice.call(
@@ -283,6 +313,43 @@
       { threshold: 0.25 }
     );
     prizeObserver.observe(prizeWrap);
+  }
+
+  /* ---------- Awards Interactive Podium & Meter Explorer ---------- */
+  var awardsExplorer = document.querySelector("[data-awards-explorer]");
+  if (awardsExplorer) {
+    var awardTriggers = Array.prototype.slice.call(
+      awardsExplorer.querySelectorAll("[data-award-tab]")
+    );
+    var awardPanels = Array.prototype.slice.call(
+      awardsExplorer.querySelectorAll("[data-award-panel]")
+    );
+
+    function selectAwardTab(key) {
+      awardTriggers.forEach(function (btn) {
+        var active = btn.getAttribute("data-award-tab") === key;
+        btn.classList.toggle("is-active", active);
+        if (btn.getAttribute("role") === "tab") {
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        }
+      });
+
+      awardPanels.forEach(function (panel) {
+        var match = panel.getAttribute("data-award-panel") === key;
+        panel.classList.toggle("is-active", match);
+        if (match) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      });
+    }
+
+    awardTriggers.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectAwardTab(btn.getAttribute("data-award-tab"));
+      });
+    });
   }
 
   /* ---------- Subtle Scroll Reveal (already-visible default) ---------- */
