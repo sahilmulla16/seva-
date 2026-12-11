@@ -307,7 +307,7 @@
         </div>
       </section>
 
-      <!-- BAND 1.5 (LIGHT STONE): ORGANISING COMMITTEE — PATRONS & LEADERSHIP -->
+      <!-- BAND 1.5 (WHITE): ORGANISING COMMITTEE — PATRONS & LEADERSHIP HIERARCHY -->
       <section class="band-white committee-section" id="committee" aria-labelledby="committee-title">
         <div class="wrap">
           <div class="section-head section-head-center">
@@ -318,86 +318,105 @@
             </p>
           </div>
 
-          <div class="committee-carousel" data-committee-slider aria-roledescription="carousel" aria-label="Patrons and Leadership">
-            <button class="committee-arrow committee-prev" type="button" aria-label="Previous leaders">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 6l-6 6 6 6" />
-              </svg>
-            </button>
-
-            <div class="committee-viewport">
-              <div class="committee-track">
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-fadnavis.png" alt="Shri. Devendra Fadnavis" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Shri. Devendra Fadnavis</h3>
-                    <p>Patron · Hon'ble Chief Minister</p>
-                  </div>
-                </article>
-
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-shinde.webp" alt="Shri. Eknath Shinde" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Shri. Eknath Shinde</h3>
-                    <p>Mentor · Hon'ble Deputy CM</p>
-                  </div>
-                </article>
-
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-pawar.png" alt="Smt. Sunetra Pawar" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Smt. Sunetra Pawar</h3>
-                    <p>Mentor · Hon'ble Deputy CM</p>
-                  </div>
-                </article>
-
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-lodha.png" alt="Shri. Mangal Prabhat Lodha" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Shri. Mangal Prabhat Lodha</h3>
-                    <p>Hon'ble Minister, Skills &amp; Innovation</p>
-                  </div>
-                </article>
-
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-verma.png" alt="Smt. Manisha Verma (I.A.S.)" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Smt. Manisha Verma (I.A.S.)</h3>
-                    <p>ACS, Skills &amp; Innovation Dept.</p>
-                  </div>
-                </article>
-
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-saini.png" alt="Dr. Amit Saini (I.A.S.)" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Dr. Amit Saini (I.A.S.)</h3>
-                    <p>Commissioner, Skills Development</p>
-                  </div>
-                </article>
-
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-palkar.png" alt="Dr. Apoorva Palkar" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Dr. Apoorva Palkar</h3>
-                    <p>Vice Chancellor, RTMSSU</p>
-                  </div>
-                </article>
-
-                <article class="leader-card" tabindex="0">
-                  <img class="leader-portrait" src="assets/leader-patil.png" alt="Dr. Shrikant Patil" loading="lazy" />
-                  <div class="leader-glass-caption">
-                    <h3>Dr. Shrikant Patil</h3>
-                    <p>CEO, MSINS</p>
-                  </div>
-                </article>
+          <!-- TIER 1: PATRON (1) -->
+          <div class="committee-tier committee-tier-patron">
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-fadnavis.png" alt="Shri. Devendra Fadnavis" loading="lazy" />
               </div>
-            </div>
+              <div class="leader-meta">
+                <h3>Shri. Devendra Fadnavis</h3>
+                <span class="leader-role leader-role-patron">Patron</span>
+                <p>Hon'ble Chief Minister, Maharashtra State</p>
+              </div>
+            </article>
+          </div>
 
-            <button class="committee-arrow committee-next" type="button" aria-label="Next leaders">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" />
-              </svg>
-            </button>
+          <!-- TIER 2: MENTORS & HON. MINISTER (3) -->
+          <div class="committee-tier committee-tier-mentors">
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-shinde.webp" alt="Shri. Eknath Shinde" loading="lazy" />
+              </div>
+              <div class="leader-meta">
+                <h3>Shri. Eknath Shinde</h3>
+                <span class="leader-role">Mentor</span>
+                <p>Hon'ble Deputy Chief Minister, Maharashtra State</p>
+              </div>
+            </article>
+
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-pawar.png" alt="Smt. Sunetra Pawar" loading="lazy" />
+              </div>
+              <div class="leader-meta">
+                <h3>Smt. Sunetra Pawar</h3>
+                <span class="leader-role">Mentor</span>
+                <p>Hon'ble Deputy Chief Minister, Maharashtra State</p>
+              </div>
+            </article>
+
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-lodha.png" alt="Shri. Mangal Prabhat Lodha" loading="lazy" />
+              </div>
+              <div class="leader-meta">
+                <h3>Shri. Mangal Prabhat Lodha</h3>
+                <span class="leader-role">Hon. Minister</span>
+                <p>Hon'ble Minister for Skills, Employment, Entrepreneurship and Innovation, Maharashtra State</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- TIER 3: DEPARTMENTAL LEADERSHIP (4) -->
+          <div class="committee-tier-heading">
+            <span class="committee-tier-pill">Leadership</span>
+          </div>
+
+          <div class="committee-tier committee-tier-leadership">
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-verma.png" alt="Smt. Manisha Verma (I.A.S.)" loading="lazy" />
+              </div>
+              <div class="leader-meta">
+                <h3>Smt. Manisha Verma (I.A.S.)</h3>
+                <span class="leader-role">Departmental Leadership</span>
+                <p>ACS, Skills, Employment, Entrepreneurship and Innovation Department</p>
+              </div>
+            </article>
+
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-saini.png" alt="Dr. Amit Saini (I.A.S.)" loading="lazy" />
+              </div>
+              <div class="leader-meta">
+                <h3>Dr. Amit Saini (I.A.S.)</h3>
+                <span class="leader-role">Departmental Leadership</span>
+                <p>Commissioner, Skills Development, Employment &amp; Entrepreneurship</p>
+              </div>
+            </article>
+
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-palkar.png" alt="Dr. Apoorva Palkar" loading="lazy" />
+              </div>
+              <div class="leader-meta">
+                <h3>Dr. Apoorva Palkar</h3>
+                <span class="leader-role">Academic Leadership</span>
+                <p>Vice Chancellor, Ratan Tata Maharashtra State Skills University</p>
+              </div>
+            </article>
+
+            <article class="leader-card">
+              <div class="leader-img-box">
+                <img src="assets/leader-patil.png" alt="Dr. Shrikant Patil" loading="lazy" />
+              </div>
+              <div class="leader-meta">
+                <h3>Dr. Shrikant Patil</h3>
+                <span class="leader-role">Innovation Leadership</span>
+                <p>CEO, Maharashtra State Innovation Society (MSINS)</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>

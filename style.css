@@ -978,10 +978,9 @@ a {
   color: var(--saffron);
 }
 
-/* ---------- ORGANISING COMMITTEE: PATRONS & LEADERSHIP (STRAIGHT AUTO CAROUSEL) ---------- */
+/* ---------- ORGANISING COMMITTEE: HIERARCHICAL PORTRAIT GRID (1 -> 3 -> 4) ---------- */
 .committee-section {
   border-top: 1px solid var(--line);
-  overflow: hidden;
 }
 
 .committee-eyebrow {
@@ -995,182 +994,130 @@ a {
   color: var(--saffron);
 }
 
-.committee-carousel {
-  position: relative;
-  padding-inline: 44px;
+.committee-tier {
+  display: grid;
+  gap: 22px;
+  margin-inline: auto;
 }
 
-.committee-viewport {
-  overflow: hidden;
-  width: 100%;
-  padding-block: 16px 24px;
+.committee-tier-patron {
+  grid-template-columns: minmax(0, 210px);
+  justify-content: center;
+  margin-bottom: 32px;
 }
 
-.committee-track {
+.committee-tier-mentors {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 720px;
+  margin-bottom: 38px;
+}
+
+.committee-tier-heading {
   display: flex;
-  gap: 28px;
-  align-items: stretch;
-  transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
-  will-change: transform;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.committee-tier-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(194, 69, 0, 0.1);
+  color: var(--saffron);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.committee-tier-leadership {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 960px;
 }
 
 .leader-card {
-  position: relative;
-  flex: 0 0 calc((100% - 112px) / 5);
-  height: 300px;
-  border-radius: 18px;
-  background: #eef1f6;
-  border: 1px solid rgba(7, 25, 61, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.leader-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: #eaf0ff;
   overflow: hidden;
-  cursor: pointer;
-  user-select: none;
-  box-shadow: 0 10px 26px rgba(7, 25, 61, 0.08);
-  transition:
-    transform 0.38s cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 0.35s ease;
+  margin-bottom: 10px;
+  padding: 12px 10px 0;
+  border: 1px solid rgba(7, 25, 61, 0.12);
+  box-shadow: 0 8px 20px rgba(7, 25, 61, 0.08);
 }
 
-.leader-card:focus-visible {
-  outline: 3px solid var(--saffron);
-  outline-offset: 4px;
-}
-
-.leader-portrait {
+.leader-img-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 14%;
+  object-fit: contain;
+  object-position: bottom center;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.leader-glass-caption {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  z-index: 2;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(12, 18, 30, 0.56);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  transition: background-color 0.25s ease;
-}
-
-.leader-glass-caption h3 {
-  margin: 0 0 2px;
-  font-family: var(--font-display);
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.25;
-}
-
-.leader-glass-caption p {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.85);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.leader-card.is-active,
-.leader-card:focus-visible {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(7, 25, 61, 0.16);
-}
-
-.leader-card.is-active .leader-glass-caption,
-.leader-card:focus-visible .leader-glass-caption {
-  background: rgba(7, 25, 61, 0.74);
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .leader-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(7, 25, 61, 0.16);
-  }
-
-  .leader-card:hover .leader-portrait {
-    transform: scale(1.04);
-  }
-
-  .leader-card:hover .leader-glass-caption {
-    background: rgba(7, 25, 61, 0.74);
+  .leader-card:hover .leader-img-box img {
+    transform: scale(1.03);
   }
 }
 
-.committee-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--white);
+.leader-meta h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
   color: var(--navy);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 3;
-  box-shadow: var(--shadow-sm);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  line-height: 1.25;
 }
 
-.committee-arrow:hover {
-  background: var(--navy);
+.leader-role {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(194, 69, 0, 0.1);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
+
+.leader-role-patron {
+  background: var(--saffron);
   color: #ffffff;
-  border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(194, 69, 0, 0.28);
 }
 
-.committee-prev {
-  left: 0;
+.leader-meta p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--muted);
 }
 
-.committee-next {
-  right: 0;
-}
-
-.committee-arrow svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@media (max-width: 1120px) {
-  .committee-track {
-    gap: 24px;
-  }
-  .leader-card {
-    flex: 0 0 calc((100% - 48px) / 3);
+@media (max-width: 1024px) {
+  .committee-tier-leadership {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 620px;
   }
 }
 
 @media (max-width: 720px) {
-  .committee-carousel {
-    padding-inline: 32px;
+  .committee-tier-mentors {
+    grid-template-columns: 1fr;
+    max-width: 300px;
   }
-  .committee-track {
-    gap: 20px;
-  }
-  .leader-card {
-    flex: 0 0 calc((100% - 20px) / 2);
-  }
-}
-
-@media (max-width: 480px) {
-  .leader-card {
-    flex: 0 0 100%;
+  .committee-tier-leadership {
+    grid-template-columns: 1fr;
+    max-width: 300px;
   }
 }
 
