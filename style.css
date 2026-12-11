@@ -2686,10 +2686,14 @@ body {
   }
 
   .hero-lead {
-    font-size: 14.5px;
-    line-height: 1.58;
-    margin-bottom: 26px;
-    max-width: 36ch;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    max-width: 34ch;
+  }
+
+  .hero-lead-extra {
+    display: none;
   }
 
   .btn-hero-pill {
