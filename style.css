@@ -32,6 +32,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--hdr-h) + 20px);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -2046,6 +2047,12 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.faq-item summary:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .faq-item summary::-webkit-details-marker {
