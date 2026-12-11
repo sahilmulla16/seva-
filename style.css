@@ -749,8 +749,8 @@ body {
 
 @media (max-width: 720px) {
   .countdown-band {
-    margin-top: -18px;
-    padding: 0 var(--gut) 12px;
+    margin-top: 0;
+    padding: 20px var(--gut) 12px;
   }
   .countdown-banner {
     width: 100%;
@@ -2650,9 +2650,9 @@ body {
 
 @media (max-width: 767px) {
   .hero {
-    min-height: 92svh;
+    min-height: 100svh;
     background: #040d2b;
-    padding: calc(var(--hdr-h) + 24px) var(--gut) 48px;
+    padding: calc(var(--hdr-h) + 38px) var(--gut) 76px;
     justify-content: flex-start;
   }
 
@@ -2677,18 +2677,18 @@ body {
 
   .hero-copy {
     margin-block: 0;
-    padding-block: 8px 0;
+    padding-block: 18px 0;
   }
 
   .hero-title {
     font-size: clamp(2.05rem, 8.5vw, 2.65rem);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
 
   .hero-lead {
     font-size: 14.5px;
-    line-height: 1.5;
-    margin-bottom: 20px;
+    line-height: 1.58;
+    margin-bottom: 26px;
     max-width: 36ch;
   }
 
